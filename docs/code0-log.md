@@ -47,3 +47,20 @@ Working service CRUD where each user can only access their own services.
 
 **Final outcome:**
 A working health check engine. It visits a service URL with a timeout, measures the response time, treats timeouts, connection errors and unexpected status codes as failures, and stores every result. Results are deleted automatically after 30 days using a MongoDB TTL index.
+
+## Task 4: Incident logic, scheduler and a duplicate index warning
+
+**What I asked Code0:**
+(Paste the Mongoose "Duplicate schema index" warning into Code0 and ask: "Why does this warning appear and how do I fix it?")
+
+**How Code0 helped:**
+(Write in your own words what it explained.)
+
+**What I verified independently:**
+- A service with 2 failed checks did not open an incident; the 3rd failure opened exactly one.
+- Extra failures after that did not create a second incident.
+- When the service recovered, the incident resolved on its own with a duration (1150 seconds for AutoBroken2).
+- The duplicate index warning is gone after removing the extra index definition.
+
+**Final outcome:**
+Automatic incident detection and recovery driven by the scheduler, with duplicate incidents prevented in code and by a unique partial index.
