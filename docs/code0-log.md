@@ -30,3 +30,20 @@ Working register, login and JWT-protected route.
 
 **Final outcome:**
 Working service CRUD where each user can only access their own services.
+
+## Task 3: Health check engine
+
+**What I asked Code0:**
+(Write your real question here. For example: "Explain how the timeout and error handling work in checkService.js" or "What failure cases should I test for a health checker?")
+
+**How Code0 helped:**
+(Write 1 or 2 sentences in your own words about what Code0 explained or suggested.)
+
+**What I verified independently:**
+- Ran a check on https://www.google.com through the API. It returned statusCode 200, a response time of 454 ms and success: true.
+- Confirmed the result was saved to the database (checkresults collection).
+- Ran a check on a website that does not exist and confirmed it is recorded as a failure with an error message.
+- Confirmed a failed check does not crash the server.
+
+**Final outcome:**
+A working health check engine. It visits a service URL with a timeout, measures the response time, treats timeouts, connection errors and unexpected status codes as failures, and stores every result. Results are deleted automatically after 30 days using a MongoDB TTL index.
