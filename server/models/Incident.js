@@ -2,7 +2,7 @@ const mongoose = require('mongoose');
 
 const incidentSchema = new mongoose.Schema(
   {
-    service: { type: mongoose.Schema.Types.ObjectId, ref: 'Service', required: true, index: true },
+    service: { type: mongoose.Schema.Types.ObjectId, ref: 'Service', required: true },
     status: { type: String, enum: ['open', 'resolved'], default: 'open' },
     startedAt: { type: Date, required: true },   // first failed check
     detectedAt: { type: Date, required: true },  // when the threshold was reached
