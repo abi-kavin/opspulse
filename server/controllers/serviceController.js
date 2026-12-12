@@ -1,5 +1,7 @@
 const mongoose = require('mongoose');
 const Service = require('../models/Service');
+const CheckResult = require('../models/CheckResult');
+const Incident = require('../models/Incident');
 
 // Only these fields can be set by the user (blocks sneaky fields like "user")
 const ALLOWED = [
@@ -72,6 +74,12 @@ exports.deleteService = async (req, res) => {
   const service = await findOwned(req);
   if (!service) return notFound(res);
 
+  // Remove the service's history too, so no orphaned data is left behind
+  await Promise.all([
+    CheckResult.deleteMany({ service: service._id }),
+    Incident.deleteMany({ service: service._id }),
+  ]);
   await service.deleteOne();
+
   res.json({ success: true, message: 'Service deleted' });
 };
