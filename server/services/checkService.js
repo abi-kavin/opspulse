@@ -1,6 +1,8 @@
 const CheckResult = require('../models/CheckResult');
+const { processResult } = require('./incidentService');
 
-// Visits the service URL once, measures the time, and saves the result
+// Visits the service URL once, measures the time, saves the result,
+// then updates the service status and incidents
 const runCheck = async (service) => {
   const startedAt = Date.now();
   let statusCode = null;
@@ -26,13 +28,16 @@ const runCheck = async (service) => {
 
   const responseTimeMs = Date.now() - startedAt;
 
-  return CheckResult.create({
+  const result = await CheckResult.create({
     service: service._id,
     statusCode,
     responseTimeMs,
     success: error === null,
     error,
   });
+
+  await processResult(service, result);
+  return result;
 };
 
 module.exports = { runCheck };
