@@ -48,3 +48,21 @@ input { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid v
 .badge.up { background: var(--green); color: #052e16; }
 .badge.degraded { background: var(--yellow); color: #422006; }
 .badge.down { background: var(--red); color: #fff; }
+
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button.small { padding: 6px 12px; font-size: 0.85rem; }
+button.danger { background: transparent; border: 1px solid var(--red); color: var(--red); }
+
+.panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 24px; }
+.form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+
+.range-bar { display: flex; gap: 8px; margin: 20px 0; }
+.chart-box { padding: 16px 8px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+th { color: var(--muted); font-weight: 600; }
