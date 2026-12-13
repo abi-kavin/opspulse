@@ -86,6 +86,8 @@ export default function Dashboard() {
           <span className="muted">Signed in as {user?.name}</span>
         </div>
         <div className="actions">
+          <Link className="navlink" to="/demo">Demo</Link>
+          <a className="navlink" href="/status" target="_blank" rel="noreferrer">Status page</a>
           <button onClick={() => setShowForm(!showForm)}>{showForm ? 'Cancel' : 'Add service'}</button>
           <button className="secondary" onClick={logout}>Log out</button>
         </div>

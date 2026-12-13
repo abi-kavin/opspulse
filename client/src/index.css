@@ -66,3 +66,14 @@ button.danger { background: transparent; border: 1px solid var(--red); color: va
 table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
 th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
 th { color: var(--muted); font-weight: 600; }
+
+.navlink { color: var(--text); text-decoration: none; border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; }
+.navlink:hover { background: var(--card); }
+
+.status-banner { padding: 18px 20px; border-radius: 12px; font-size: 1.2rem; font-weight: 700; margin: 16px 0 24px; }
+.status-banner.up { background: var(--green); color: #052e16; }
+.status-banner.degraded { background: var(--yellow); color: #422006; }
+.status-banner.down { background: var(--red); color: #fff; }
+
+.status-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.status-row:last-child { border-bottom: 0; }
